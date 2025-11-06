@@ -1,0 +1,35 @@
+﻿@model Students;
+@{
+    ViewData["Title"] = "creat";
+}
+
+<h1 class="text-center text-success">Input data</h1>
+<form id="input-data" method="POST" asp-controller="Student" asp-action="Creat">
+    <div class="container">
+        <div class="form-group mt-2">
+            <label asp-for="name"></label>
+            <input class="form-control" type="text" asp-for="name" value="" />
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="age"></label>
+            <input class="form-control" type="number" asp-for="age" value="" />
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="gender"></label>
+            <input class="form-control" type="text" asp-for="gender" value="" />
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="classroom"></label>
+            <input class="form-control" type="text" asp-for="classroom" value="" />
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="score"></label>
+            <input class="form-control" type="text" asp-for="score" value="" />
+        </div>
+        <div class="form-group mt-2 ">
+            <button type="submit" class="btn btn-success">save</button>
+        </div>
+    </div>
+
+
+</form>

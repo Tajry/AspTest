@@ -1,0 +1,64 @@
+﻿@model IEnumerable<AspTest.Models.Students>;
+@{
+
+    ViewData["Title"] = "Detail";
+
+}
+
+<div class="p-3">
+    <h1 class="text-danger">Studant Detail</h1>
+
+    <a class="btn btn-success" asp-controller="Student" asp-action="creat">add</a>
+
+    <table class="table text-center">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">age</th>
+                <th scope="col">gender</th>
+                <th scope="col">class</th>
+                <th scope="col">score</th>
+                <th scope="col">result</th>
+                <th scope="col">management</th>
+            </tr>
+        </thead>
+        <tbody >
+            @foreach (var st in Model)
+            {
+                <tr>
+
+                    <td>@st.name</td>
+                    <td>@st.age</td>
+                    <td>@st.gender</td>
+                    <td>@st.classroom</td>
+                    <td>@st.score</td>
+
+                    @if (st.score >= 80 )
+                    {
+                        <td class="text-success">
+                            ผ่าน
+                        </td>
+                    }else
+                    {
+                    <td class="text-danger">
+                        ไม่ผ่าน
+                    </td>
+                    }
+
+                    <td>
+                        <a class="btn btn-primary" asp-controller="Student" asp-action="Edit" asp-route-id="@st.id" >edit</a>
+                        <a class="btn btn-danger"
+                        asp-controller="Student"
+                        asp-action="Delete" 
+                        asp-route-id="@st.id"
+                          onclick="return confirm('Do you want to delete ?')">del</a>
+                    </td>
+                   
+                </tr>
+            }
+        </tbody>
+    </table>
+
+
+    
+</div>
